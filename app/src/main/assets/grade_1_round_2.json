@@ -3516,7 +3516,7 @@
         "múa hát",
         "chạy nhảy",
         "dòng sông",
-        "bơi lội",
+        "bơi lội"
       ],
       "groups": {
         "G1": "Thiên nhiên",
@@ -17867,7 +17867,6 @@
       "explanation": "'trong vắt' là từ ngữ chỉ đặc điểm.",
       "questionId": "k1_c2_tn_0741"
     },
-
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -17916,7 +17915,6 @@
       "explanation": "'ghế gỗ' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0750"
     },
-
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -17933,7 +17931,6 @@
       "explanation": "'ghi nhớ' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0752"
     },
-
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -17950,7 +17947,6 @@
       "explanation": "'gỗ mục' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0754"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -17983,7 +17979,7 @@
       "explanation": "'con ngỗng' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0757"
     },
-        {
+    {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
       "level": "CAP_2_VONG_TRUONG",
@@ -18031,7 +18027,6 @@
       "explanation": "'nghề may' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0761"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -18048,7 +18043,6 @@
       "explanation": "'lá cờ' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0763"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -18065,7 +18059,6 @@
       "explanation": "'sao sáng' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0765"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -18082,8 +18075,6 @@
       "explanation": "'nón lá' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0767"
     },
-    
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -18132,7 +18123,6 @@
       "explanation": "'nấu cơm' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0812"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -18149,7 +18139,6 @@
       "explanation": "'tưới cây' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0814"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -18182,8 +18171,6 @@
       "explanation": "'mặt trăng' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0823"
     },
-    
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -18216,7 +18203,6 @@
       "explanation": "'rặng tre' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0839"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -18233,7 +18219,6 @@
       "explanation": "'khóm hoa' là từ ngữ viết đúng chính tả tiếng Việt.",
       "questionId": "k1_c2_tn_0841"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -18934,7 +18919,6 @@
       "explanation": "Cái chổi dùng để quét sạch bụi rác trên nền nhà và sân trường.",
       "questionId": "k1_c2_dt_0052"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -19694,7 +19678,6 @@
       "explanation": "Từ đúng là 'nhà sàn' (chứa vần an).",
       "questionId": "k1_c2_dt_0122"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -19794,7 +19777,6 @@
       "explanation": "Từ đúng là 'màu vàng'.",
       "questionId": "k1_c2_dt_0132"
     },
-   
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -20180,8 +20162,6 @@
       "explanation": "Từ đúng là 'bát canh'.",
       "questionId": "k1_c2_dt_0168"
     },
-   
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -20303,7 +20283,6 @@
       "explanation": "Từ đúng là 'cái bếp'.",
       "questionId": "k1_c2_dt_0181"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -20337,7 +20316,6 @@
       "explanation": "Từ đúng là 'bài học'.",
       "questionId": "k1_c2_dt_0185"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -20448,7 +20426,6 @@
       "explanation": "Viên phấn trắng dùng để viết bảng.",
       "questionId": "k1_c2_dt_0196"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -20735,7 +20712,6 @@
       "explanation": "Anh và chị cùng bảo ban các em học tập.",
       "questionId": "k1_c2_dt_0223"
     },
-
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -21011,7 +20987,6 @@
       "explanation": "Ngôi trường mến yêu nơi em học tập.",
       "questionId": "k1_c2_dt_0249"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -21848,7 +21823,6 @@
       "explanation": "'gần' trái nghĩa với 'xa'.",
       "questionId": "k1_c2_dt_0326"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
@@ -22058,7 +22032,6 @@
       "explanation": "'cứng' trái nghĩa với 'mềm'.",
       "questionId": "k1_c2_dt_0346"
     },
-    
     {
       "contest": "Trạng Nguyên Tiếng Việt",
       "grade": "KHOI_1",
