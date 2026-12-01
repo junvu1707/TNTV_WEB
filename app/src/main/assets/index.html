@@ -5792,6 +5792,16 @@
   // ========================================================
   let currentFireworksCelebrationCleanup = null;
 
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
   function showHonorBoardPopup(studentName, score, roundNum, onComplete) {
     const existing = document.getElementById('honor-board-popup');
     if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
@@ -9899,9 +9909,11 @@
       rankBadge = '👑';
       rankColor = 'from-amber-500 via-red-600 to-amber-500';
       if (isRound4To18 || isRound7To18) {
-        showHonorBoardPopup(AppState.studentName, total, AppState.currentRoundNum, () => {
-          playCelebrationFireworks(total, AppState.currentRoundNum);
-        });
+        try {
+          showHonorBoardPopup(AppState.studentName, total, AppState.currentRoundNum, () => {
+            try { playCelebrationFireworks(total, AppState.currentRoundNum); } catch (_) {}
+          });
+        } catch (e) { console.warn('Honor board popup error:', e); }
       } else {
         playWinAnimation();
       }
@@ -9910,9 +9922,11 @@
       rankBadge = '🥇';
       rankColor = 'from-amber-500 via-red-600 to-amber-600';
       if (isRound4To18 || isRound7To18) {
-        showHonorBoardPopup(AppState.studentName, total, AppState.currentRoundNum, () => {
-          playCelebrationFireworks(total, AppState.currentRoundNum);
-        });
+        try {
+          showHonorBoardPopup(AppState.studentName, total, AppState.currentRoundNum, () => {
+            try { playCelebrationFireworks(total, AppState.currentRoundNum); } catch (_) {}
+          });
+        } catch (e) { console.warn('Honor board popup error:', e); }
       } else {
         playWinAnimation();
       }
@@ -9921,9 +9935,11 @@
       rankBadge = '🥈';
       rankColor = 'from-amber-600 to-red-600';
       if (isRound4To18 || isRound7To18) {
-        showHonorBoardPopup(AppState.studentName, total, AppState.currentRoundNum, () => {
-          playCelebrationFireworks(total, AppState.currentRoundNum);
-        });
+        try {
+          showHonorBoardPopup(AppState.studentName, total, AppState.currentRoundNum, () => {
+            try { playCelebrationFireworks(total, AppState.currentRoundNum); } catch (_) {}
+          });
+        } catch (e) { console.warn('Honor board popup error:', e); }
       }
     } else if (total >= 200) {
       rankTitle = 'Trạng Tinh Anh';
