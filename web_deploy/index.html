@@ -1498,8 +1498,10 @@
             AppState.isVip2 = !!d.loggedInAccount.isVip2 || !!d.isVip2;
             AppState.lockedToGrade = AppState.isVip2 ? null : (d.lockedToGrade || AppState.loggedInAccount.grade);
             AppState.selectedGrade = AppState.lockedToGrade || d.selectedGrade || 1;
-            AppState.customAccountId = getLoggedInAccId();
-            AppState.studentName = AppState.customAccountId;
+            AppState.customAccountId = '';
+            if (!AppState.studentName || AppState.studentName.toUpperCase().startsWith('VIP')) {
+              AppState.studentName = 'Siêu Trạng Nhí';
+            }
             AppState.isVip1 = true;
             AppState.unlockedRounds = Array.from({length: 18}, (_, i) => i + 1);
           }
@@ -4501,11 +4503,10 @@
     const headerVipBtn = document.getElementById('btn-header-vip-upgrade');
     const headerAuthBtn = document.getElementById('btn-header-auth');
 
-    const accId = (AppState.customAccountId || '').trim();
     const studentName = (AppState.studentName || '').trim();
     const chibiName = AppState.avatarName || 'Siêu Trạng Nhí';
 
-    let displayName = accId ? accId : (studentName && studentName !== 'Siêu Trạng Nhí' && studentName !== 'Công chúa tóc mây' ? studentName : chibiName);
+    let displayName = (studentName && !studentName.toUpperCase().startsWith('VIP') && studentName !== 'Công chúa tóc mây') ? studentName : chibiName;
 
     if (nameEl) nameEl.textContent = displayName;
     if (gradeEl) gradeEl.textContent = `Lớp ${AppState.selectedGrade}`;
@@ -4518,8 +4519,8 @@
     if (headerAuthBtn) {
       if (AppState.loggedInAccount) {
         headerAuthBtn.innerHTML = `
-          <button onclick="openAccountModal()" class="btn-3d flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 sm:px-4 py-2 rounded-full border-2 border-emerald-300 shadow font-black text-xs sm:text-sm transition-all active:scale-95" title="Xem thông tin tài khoản ${AppState.loggedInAccount.id.toUpperCase()}">
-            <span>👤 ${AppState.loggedInAccount.id.toUpperCase()}</span>
+          <button onclick="openAccountModal()" class="btn-3d flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 sm:px-4 py-2 rounded-full border-2 border-emerald-300 shadow font-black text-xs sm:text-sm transition-all active:scale-95" title="Xem thông tin tài khoản">
+            <span>👤 Tài Khoản</span>
           </button>
         `;
       } else {
@@ -4545,16 +4546,12 @@
       if (isAdminAccount()) {
         vipEl.className = 'bg-red-600 text-yellow-200 text-[11px] px-2.5 py-0.5 rounded-full font-black border border-yellow-300 shadow';
         vipEl.textContent = 'Admin';
-      } else if (AppState.loggedInAccount) {
-        const daysLeft = Math.max(0, Math.ceil((AppState.loggedInAccount.expiryTimestamp - Date.now()) / (1000 * 60 * 60 * 24)));
-        vipEl.className = 'bg-amber-500 text-amber-950 text-[11px] px-2 py-0.5 rounded-full font-black border border-yellow-200';
-        vipEl.textContent = `Mở 1 Năm (${daysLeft}d)`;
       } else if (AppState.isVip2) {
         vipEl.className = 'bg-amber-500 text-amber-950 text-[11px] px-2 py-0.5 rounded-full font-black border border-yellow-200';
-        vipEl.textContent = 'VIP 2';
+        vipEl.textContent = 'Mở 3 Năm';
       } else if (AppState.isVip1) {
-        vipEl.className = 'bg-yellow-500 text-yellow-950 text-[11px] px-2 py-0.5 rounded-full font-bold';
-        vipEl.textContent = 'VIP 1';
+        vipEl.className = 'bg-amber-500 text-amber-950 text-[11px] px-2 py-0.5 rounded-full font-black border border-yellow-200';
+        vipEl.textContent = 'Mở 1 Năm';
       } else {
         vipEl.className = 'bg-emerald-600 text-white text-[11px] px-2 py-0.5 rounded-full font-semibold';
         vipEl.textContent = 'Chưa Đăng Nhập';
@@ -5321,8 +5318,10 @@
 
       AppState.loggedInAccount = acc;
       AppState.lockedToGrade = null;
-      AppState.studentName = acc.id;
-      AppState.customAccountId = acc.id;
+      if (!AppState.studentName || AppState.studentName.toUpperCase().startsWith('VIP')) {
+        AppState.studentName = 'Siêu Trạng Nhí';
+      }
+      AppState.customAccountId = '';
       AppState.isVip1 = true;
       AppState.isVip2 = true;
       AppState.unlockedRounds = Array.from({length: 18}, (_, i) => i + 1);
@@ -5414,8 +5413,10 @@
     AppState.loggedInAccount = acc;
     AppState.lockedToGrade = assignedGrade;
     AppState.selectedGrade = assignedGrade;
-    AppState.studentName = acc.id;
-    AppState.customAccountId = acc.id;
+    if (!AppState.studentName || AppState.studentName.toUpperCase().startsWith('VIP')) {
+      AppState.studentName = 'Siêu Trạng Nhí';
+    }
+    AppState.customAccountId = '';
     AppState.isVip1 = true;
     AppState.isVip2 = false;
     AppState.unlockedRounds = Array.from({length: 18}, (_, i) => i + 1);
@@ -5493,24 +5494,24 @@
             <div class="w-16 h-16 bg-gradient-to-br from-amber-200 to-amber-400 rounded-full flex items-center justify-center mx-auto mb-1 border-2 border-amber-300 shadow-inner overflow-hidden p-0.5 bg-white">
               <div class="w-full h-full flex items-center justify-center">${getCurrentAvatarHtml(56)}</div>
             </div>
-            <h3 class="text-lg font-black text-red-900">${acc ? acc.id.toUpperCase() : (AppState.customAccountId || 'Học Sinh')}</h3>
+            <h3 class="text-lg font-black text-red-900">${AppState.studentName || 'Tài Khoản Học Sinh'}</h3>
             <p class="text-xs text-amber-800 font-bold mt-0.5">⭐ ${AppState.stars || 0} Sao Thưởng • Tủ Đồ Chibi</p>
           </div>
 
           <div class="space-y-2 mb-4 text-xs">
             <div class="flex items-center justify-between bg-amber-50 p-2.5 rounded-xl border border-amber-200">
               <span class="font-bold text-slate-600">Mã ID Học Sinh:</span>
-              <span class="font-black text-red-900 uppercase">${acc ? acc.id : 'Admin'}</span>
+              <span class="font-black text-red-900 uppercase tracking-wide">${acc ? acc.id.toUpperCase() : 'ADMIN'}</span>
             </div>
 
             <div class="flex items-center justify-between bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
               <span class="font-bold text-slate-600">Khối Lớp Kích Hoạt:</span>
-              <span class="font-black text-emerald-800">LỚP ${AppState.lockedToGrade || AppState.selectedGrade} (Đã Mở 18 Vòng)</span>
+              <span class="font-black text-emerald-800">${AppState.isVip2 ? 'CẢ 5 KHỐI LỚP' : `LỚP ${AppState.lockedToGrade || AppState.selectedGrade}`} (Đã Mở 18 Vòng)</span>
             </div>
 
             <div class="flex items-center justify-between bg-orange-50 p-2.5 rounded-xl border border-orange-200">
               <span class="font-bold text-slate-600">Thời Hạn Sử Dụng:</span>
-              <span class="font-black text-amber-900">${daysLeft} ngày (Đến ${endDateStr})</span>
+              <span class="font-black text-amber-900">${AppState.isVip2 ? '3 Năm' : '1 Năm'} (Đến ${endDateStr})</span>
             </div>
 
             <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px]">
