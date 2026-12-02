@@ -4973,6 +4973,11 @@
           <div id="auth-tab-login-content">
             <form onsubmit="event.preventDefault(); submitModalLoginForm();" class="space-y-2.5 mb-3 text-left">
               <div>
+                <label class="block text-[11px] font-black text-slate-800 uppercase mb-0.5">Tên Học Sinh (Hiển thị trang chủ):</label>
+                <input type="text" id="modal-student-name-input" value="${AppState.studentName && !AppState.studentName.toUpperCase().startsWith('VIP') ? AppState.studentName : ''}" placeholder="Ví dụ: Nguyễn Văn An, Bé Bảo An..." class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 font-bold text-slate-800 text-xs focus:outline-none focus:border-amber-500 bg-white shadow-inner">
+              </div>
+
+              <div>
                 <label class="block text-[11px] font-black text-slate-800 uppercase mb-0.5">Email Phụ Huynh:</label>
                 <input type="email" id="modal-email-input" value="${defaultEmail}" placeholder="Nhập email phụ huynh..." class="w-full px-3 py-2 rounded-xl border-2 border-amber-300 font-bold text-slate-800 text-xs focus:outline-none focus:border-amber-500 bg-white shadow-inner">
               </div>
@@ -5196,15 +5201,21 @@
   }
 
   function submitModalLoginForm() {
+    const nameEl = document.getElementById('modal-student-name-input');
     const emailEl = document.getElementById('modal-email-input');
     const emailPassEl = document.getElementById('modal-email-pass-input');
     const idEl = document.getElementById('modal-id-input');
     const rememberEl = document.getElementById('modal-remember-me');
 
+    const studentName = nameEl ? nameEl.value.trim() : '';
     const email = emailEl ? emailEl.value.trim() : '';
     const emailPass = emailPassEl ? emailPassEl.value.trim() : '';
     const id = idEl ? idEl.value.trim() : '';
     const rememberMe = rememberEl ? rememberEl.checked : true;
+
+    if (studentName) {
+      AppState.studentName = studentName;
+    }
 
     processLoginGate(id, '', email, emailPass, rememberMe);
   }
@@ -6358,6 +6369,14 @@
             <!-- Form đăng nhập 4 trường -->
             <form onsubmit="event.preventDefault(); submitLoginGateForm();" class="space-y-3 text-left mb-5">
 
+              <!-- 0. Tên Học Sinh -->
+              <div>
+                <label class="block text-xs font-black text-slate-800 uppercase mb-1">
+                  Tên Học Sinh (Hiển thị trang chủ):
+                </label>
+                <input type="text" id="gate-student-name-input" value="${AppState.studentName && !AppState.studentName.toUpperCase().startsWith('VIP') ? AppState.studentName : ''}" placeholder="Ví dụ: Nguyễn Văn An, Bé Bảo An..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-300 font-bold text-slate-900 text-xs sm:text-sm focus:outline-none focus:border-amber-500 bg-white shadow-inner">
+              </div>
+
               <!-- 1. Email Đăng Ký Phụ Huynh -->
               <div>
                 <label class="block text-xs font-black text-slate-800 uppercase mb-1">
@@ -6421,15 +6440,21 @@
   }
 
   function submitLoginGateForm() {
+    const nameEl = document.getElementById('gate-student-name-input');
     const emailEl = document.getElementById('gate-email-input');
     const emailPassEl = document.getElementById('gate-email-pass-input');
     const idEl = document.getElementById('gate-id-input');
     const rememberEl = document.getElementById('gate-remember-me');
 
+    const studentName = nameEl ? nameEl.value.trim() : '';
     const email = emailEl ? emailEl.value.trim() : '';
     const emailPass = emailPassEl ? emailPassEl.value.trim() : '';
     const id = idEl ? idEl.value.trim() : '';
     const rememberMe = rememberEl ? rememberEl.checked : true;
+
+    if (studentName) {
+      AppState.studentName = studentName;
+    }
 
     processLoginGate(id, '', email, emailPass, rememberMe);
   }
