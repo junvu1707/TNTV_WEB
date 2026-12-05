@@ -1766,14 +1766,15 @@
     return 'Nối các cặp từ tương ứng ở hai cột';
   }
 
-  // Tối ưu hóa định dạng nội dung câu hỏi: Giữ trọn vẹn toàn bộ câu văn, không cắt bỏ phần trước dấu hai chấm
+  // Tối ưu hóa định dạng nội dung câu hỏi: Hỗ trợ cú pháp **in đậm**, điền từ (___, (...), [...])
   function parseAndFormatQuestionText(qText, type) {
     if (!qText) return { header: '', body: '' };
 
     let text = String(qText).trim();
 
-    // Định dạng làm đẹp vị trí chỗ trống điền từ (___, (...), [...])
+    // Định dạng làm đẹp cú pháp in đậm **văn bản** & chỗ trống điền từ (___, (...), [...])
     const formattedBody = text
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-red-700 font-black bg-amber-100/90 px-1.5 py-0.5 rounded border border-amber-300 shadow-2xs">$1</strong>')
       .replace(/_{2,}/g, '<span class="text-red-600 font-black px-2 py-0.5 rounded bg-amber-100 border border-amber-300 underline font-mono">( ... )</span>')
       .replace(/\([\.\s]*\)/g, '<span class="text-red-600 font-black px-2 py-0.5 rounded bg-amber-100 border border-amber-300 underline font-mono">( ... )</span>')
       .replace(/\[\.\.\.\]/g, '<span class="text-red-600 font-black px-2 py-0.5 rounded bg-amber-100 border border-amber-300 underline font-mono">[ ... ]</span>');
@@ -5590,8 +5591,7 @@
                 <span>${rec.roundTitle || 'Bài thi'}</span>
               </div>
               <div class="text-[11px] text-slate-500 font-medium mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5">
-                <span>⏱️ ${rec.timeSpentStr || 'Thành công'}</span>
-                <span>🎯 Đúng ${rec.answeredCount || 0}/${rec.totalQuestions || 30} câu</span>
+                <span>⏱️ Thời gian: ${rec.timeSpentStr || 'Thành công'}</span>
               </div>
               <div class="text-[10px] text-slate-400 font-bold mt-0.5">📅 ${rec.dateStr || ''}</div>
             </div>
