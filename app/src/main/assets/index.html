@@ -10974,6 +10974,25 @@
     }
   });
 
+  const CURRENT_APP_VERSION = '1.0.20';
+
+  function checkAppVersionUpdate() {
+    try {
+      const savedVer = localStorage.getItem('TRANG_NHI_LAST_VERSION');
+      if (!savedVer || savedVer !== CURRENT_APP_VERSION) {
+        localStorage.setItem('TRANG_NHI_LAST_VERSION', CURRENT_APP_VERSION);
+        setTimeout(() => {
+          showCustomAlert(
+            `🎉 Ngân hàng câu hỏi mới được cập nhật!\n\nChúc các bé ôn tập và đạt thành tích cao nhất!`,
+            'Cập Nhật Ngân Hàng Câu Hỏi'
+          );
+        }, 500);
+      }
+    } catch (e) {
+      console.warn('Lỗi checkAppVersionUpdate:', e);
+    }
+  }
+
   // Khởi động
   window.addEventListener('DOMContentLoaded', () => {
     try {
@@ -10987,6 +11006,7 @@
     }
     setTimeout(() => {
       dismissSplashScreen();
+      checkAppVersionUpdate();
     }, 2200);
   });
   </script>
