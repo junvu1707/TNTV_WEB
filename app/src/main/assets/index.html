@@ -7005,20 +7005,20 @@
   }
   function getMaxSeeds(roundNum) {
     if (roundNum <= 3) return 5;
-    if (roundNum <= 6) return 50;
-    if (roundNum <= 10) return 60;
-    if (roundNum <= 14) return 70;
-    if (roundNum <= 18) return 100;
-    return 50;
+    return 100; // Tăng lên 100 bộ đề cho mỗi chặng thi
   }
 
   function selectRound(roundNum) {
     if (typeof SoundEngine !== 'undefined' && SoundEngine.playClick) SoundEngine.playClick();
     if (isRoundUnlocked(roundNum)) {
       if (roundNum <= 3) {
-        // Vòng 1, 2, 3: Tự động quay vòng ngẫu nhiên
-        const seed = Math.floor(Math.random() * 5) + 1;
-        startRoundExam(roundNum, seed);
+        // Vòng 1, 2, 3: Chọn ngẫu nhiên không lặp lại đề vừa thi
+        let nextSeed;
+        const last = AppState.currentSeed || 0;
+        do {
+          nextSeed = Math.floor(Math.random() * 5) + 1;
+        } while (nextSeed === last && 5 > 1);
+        startRoundExam(roundNum, nextSeed);
       } else {
         showRoundExamPickerModal(roundNum);
       }
@@ -7522,16 +7522,26 @@
     clearExamSessionData();
     const maxSeeds = getMaxSeeds(roundNum);
 
-    // Thiết lập số đề thi
+    // Thiết lập số đề thi (Ưu tiên: Nếu điền số đề cụ thể thì vào đúng đề đó, ngược lại chọn ngẫu nhiên đề mới không lặp lại)
     if (chosenSeed !== null && chosenSeed !== undefined) {
       let s = parseInt(chosenSeed, 10) || 1;
       if (s > maxSeeds) s = maxSeeds;
       if (s < 1) s = 1;
       AppState.currentSeed = s;
     } else if (roundNum <= 3) {
-      AppState.currentSeed = Math.floor(Math.random() * 5) + 1;
+      let nextSeed;
+      const last = AppState.currentSeed || 0;
+      do {
+        nextSeed = Math.floor(Math.random() * 5) + 1;
+      } while (nextSeed === last && 5 > 1);
+      AppState.currentSeed = nextSeed;
     } else {
-      AppState.currentSeed = Math.floor(Math.random() * maxSeeds) + 1;
+      let nextSeed;
+      const last = AppState.currentSeed || 0;
+      do {
+        nextSeed = Math.floor(Math.random() * maxSeeds) + 1;
+      } while (nextSeed === last && maxSeeds > 1);
+      AppState.currentSeed = nextSeed;
     }
 
     AppState.currentRoundNum = roundNum;
