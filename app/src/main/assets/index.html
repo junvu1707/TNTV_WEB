@@ -8975,7 +8975,7 @@
             </p>
           </div>
           <div class="max-w-md mx-auto">
-            <input type="text" id="fill-input-30" value="${savedAns || ''}" onfocus="this.scrollIntoView({ behavior: 'smooth', block: 'center' });" oninput="saveFillAnswer30()" onkeyup="saveFillAnswer30()" onchange="saveFillAnswer30()" onkeydown="if(event.key==='Enter'){event.preventDefault(); saveFillAnswer30(); nextQuestion30();}" placeholder="Nhập từ hoặc chữ cái còn thiếu..." class="w-full px-4 py-3 rounded-2xl border-2 border-amber-400 text-center font-black text-[18px] focus:outline-none focus:border-red-600 focus:ring-4 focus:ring-amber-200 shadow-sm transition-all" autofocus autocomplete="off">
+            <input type="text" id="fill-input-30" data-q-idx="${curIdx}" value="${savedAns || ''}" onfocus="this.scrollIntoView({ behavior: 'smooth', block: 'center' });" oninput="saveFillAnswer30(${curIdx})" onkeyup="saveFillAnswer30(${curIdx})" onchange="saveFillAnswer30(${curIdx})" onblur="saveFillAnswer30(${curIdx})" onkeydown="if(event.key==='Enter'){event.preventDefault(); saveFillAnswer30(${curIdx}); nextQuestion30();}" placeholder="Nhập từ hoặc chữ cái còn thiếu..." class="w-full px-4 py-3 rounded-2xl border-2 border-amber-400 text-center font-black text-[18px] focus:outline-none focus:border-red-600 focus:ring-4 focus:ring-amber-200 shadow-sm transition-all" autofocus autocomplete="off">
           </div>
         `;
         break;
@@ -9398,11 +9398,18 @@
     if (typeof lucide !== 'undefined' && lucide.createIcons) safeCreateIcons();
   }
 
-  // Chuyển câu hỏi
+  // Chuyển câu hỏi (Đảm bảo thoát nét ô gõ cũ trước khi đổi chỉ số)
   function jumpToQuestion30(idx) {
-    saveFillAnswer30();
-    SoundEngine.playDrum();
+    saveFillAnswer30(AppState.currentQuestionIndex);
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      try { document.activeElement.blur(); } catch (_) {}
+    }
+    if (typeof SoundEngine !== 'undefined' && SoundEngine.playClick) {
+      SoundEngine.playClick();
+    }
     AppState.currentQuestionIndex = idx;
+    selectedColA = null;
+    selectedMiniWordIndex = null;
     renderExamMode2Question();
   }
 
@@ -9527,16 +9534,29 @@
     renderExamMode2Question();
   }
 
-  // Ghi nhận đáp án Điền từ tự động
-  function saveFillAnswer30() {
+  // Ghi nhận đáp án Điền từ tự động (Khóa đúng chỉ số câu hỏi targetIdx & Loại câu hỏi FILL)
+  function saveFillAnswer30(targetIdx = null) {
     const input = document.getElementById('fill-input-30');
-    if (input) {
-      const val = input.value.trim();
-      if (val) {
-        AppState.userAnswers30[AppState.currentQuestionIndex] = val;
-      } else {
-        delete AppState.userAnswers30[AppState.currentQuestionIndex];
-      }
+    if (!input) return;
+
+    // Lấy chỉ số câu hỏi đích: Ưu tiên targetIdx -> data-q-idx -> AppState.currentQuestionIndex
+    const qIdx = (targetIdx !== null && targetIdx !== undefined)
+      ? Number(targetIdx)
+      : (input.dataset && input.dataset.qIdx !== undefined ? Number(input.dataset.qIdx) : AppState.currentQuestionIndex);
+
+    if (isNaN(qIdx) || qIdx < 0 || qIdx >= 30) return;
+
+    const targetQ = AppState.exam30Questions ? AppState.exam30Questions[qIdx] : null;
+    // Ràng buộc Type Guard: Chỉ lưu đáp án dạng chuỗi vào đúng câu hỏi loại Điền Từ (FILL / DT)
+    if (!targetQ || (targetQ.type !== 'FILL' && targetQ.type !== 'DT')) {
+      return;
+    }
+
+    const val = input.value.trim();
+    if (val) {
+      AppState.userAnswers30[qIdx] = val;
+    } else {
+      delete AppState.userAnswers30[qIdx];
     }
   }
 
